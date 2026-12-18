@@ -1,0 +1,11 @@
+// Only the redistributable Hubot Sans face is owned by EUI.
+// Applications may register their own licensed Yekan Bakh face.
+@font-face {
+  font-family: "Hubot Sans";
+  src: url("./fonts/HubotSans[slnt,wdth,wght].woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF;
+}

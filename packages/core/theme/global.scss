@@ -1,0 +1,45 @@
+@use "./color-scheme" as scheme;
+
+@use './tokens.scss';
+@use './fonts.scss';
+@use './table.scss';
+
+// Only explicit application selection opts native browser controls into a scheme.
+:root[data-eui-scheme="light"] { color-scheme: light; }
+:root[data-eui-scheme="dark"] { color-scheme: dark; }
+:root[data-eui-scheme="system"] { color-scheme: light dark; }
+
+body {
+    font-family: var(--font-all-fontFamily);
+}
+
+eui-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Keep autofill in the global stylesheet for browser rendering priority,
+// but limit it to the actual EUI native input or explicit native opt-in.
+
+:where(eui-input > .input-wrapper > .input) > input:-webkit-autofill,
+:where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:hover,
+:where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:focus,
+:where(eui-input > .input-wrapper > .input) > input:-webkit-autofill:active,
+input:where(.eui-autofill):-webkit-autofill,
+input:where(.eui-autofill):-webkit-autofill:hover,
+input:where(.eui-autofill):-webkit-autofill:focus,
+input:where(.eui-autofill):-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    background-color: transparent !important;
+    transition: background-color 9999s ease-out 0s;
+    font-size: var(--font-form-fontSize) !important;
+    font-weight: var(--font-form-fontWeight) !important;
+    font-family: inherit !important;
+    -webkit-text-fill-color: var(--color-neutral-800) !important;
+
+    @include scheme.dark {
+        -webkit-text-fill-color: #fff !important;
+    }
+}

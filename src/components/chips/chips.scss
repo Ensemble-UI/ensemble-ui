@@ -1,0 +1,288 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+@use "../../../packages/core/theme/popup" as popup;
+
+:where(eui-chips) .rotate {
+    animation: eui-chips-spin 1s linear infinite;
+}
+
+@keyframes eui-chips-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.eui-chips-suggestions,
+.eui-chips-selected-menu {
+    @include popup.shell;
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+    @include popup.scrollbar;
+
+    &[style*="visibility: visible"] {
+        @include popup.visible;
+    }
+
+    @include scheme.dark {
+        @include popup.dark-surface;
+        @include popup.dark-scrollbar;
+    }
+
+    & li {
+        @include popup.item;
+        @include popup.selection-row;
+
+        &:hover, &.keyboard-active {
+            @include popup.item-hover;
+        }
+
+        & svg {
+            fill: transparent !important;
+
+        }
+
+        &.selected-item {
+
+            svg {
+                fill: var(--color-neutral-900) !important;
+
+                @include scheme.dark {
+                    fill: var(--color-neutral-50) !important;
+                }
+            }
+        }
+    }
+}
+
+:where(eui-chips) .icon-end {
+    display: flex;
+}
+
+@include scheme.dark {
+    .eui-chips-suggestions {
+        @include popup.dark-surface;
+        @include popup.dark-scrollbar;
+    }
+}
+
+// The existing icon-end slot supplies both start pills and end actions. Flatten
+// only this Chips action bar so they occupy real flex layout space in the field.
+:where(eui-chips) .chips .input-wrapper .input > .icon-bar {
+    display: contents;
+}
+
+:where(eui-chips) .chips {
+    position: relative;
+    min-width: 0;
+
+    .chips-cover {
+        order: -1;
+        display: flex;
+        align-items: center;
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 100%;
+        padding-inline-start: var(--space-lg);
+        box-sizing: border-box;
+    }
+
+    .icon-end {
+        flex: 0 1 auto;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--space-sm);
+        max-width: 100%;
+        padding-inline-end: var(--space-lg);
+        box-sizing: border-box;
+
+        .counter {
+            min-width: var(--space-3xl);
+            min-height: var(--space-3xl);
+            padding-inline: var(--space-sm);
+            flex-shrink: 0;
+            color: var(--eui-chips-counter-text, var(--eui-status-primary-text, var(--color-primary-400)));
+            background-color: var(--eui-chips-counter-background, var(--eui-status-primary-surface, var(--color-primary-100)));
+            border-radius: var(--eui-chips-radius, var(--radius-md));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-sizing: border-box;
+
+            &.active {
+                border: 1px solid var(--eui-chips-counter-text, var(--eui-status-primary-text, var(--color-primary-400)));
+            }
+
+            @include scheme.dark {
+                background-color: var(--eui-chips-counter-background, var(--eui-status-primary-surface, var(--color-primary-400)));
+                color: var(--eui-chips-counter-text, var(--eui-status-primary-text, var(--color-primary-100)));
+
+                &.active {
+                    border: 1px solid var(--eui-chips-counter-text, var(--eui-status-primary-text, var(--color-primary-100)));
+                }
+            }
+
+        }
+    }
+}
+
+:where(eui-chips) .chips-box {
+    display: flex;
+    overflow: hidden;
+    overflow: clip;
+    flex-wrap: wrap;
+    container: eui-chips-preview / inline-size;
+    align-content: flex-start;
+    align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    line-height: 1.4;
+    block-size: calc(max(1.4em, var(--space-xl)) + 2 * var(--space-sm));
+    gap: var(--space-lg);
+}
+
+:where(eui-chips, .eui-chips-selected-menu) .chip-container {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+:where(eui-chips, .eui-chips-selected-menu) .chip {
+    z-index: 3;
+    box-sizing: border-box;
+    max-width: 9ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 100%;
+    background-color: var(--eui-chips-chip-background, var(--eui-selection-surface, var(--color-secondary-100)));
+    color: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-secondary-500)));
+    padding: var(--space-sm);
+    border-radius: var(--eui-chips-radius, var(--radius-md));
+    cursor: pointer;
+
+    // Remove controls follow the chip foreground in both schemes, not the
+    // surrounding input's icon paint. Filled x-mark artwork needs fill, not stroke.
+    > eui-icon > .icon-wrapper {
+        color: inherit;
+
+        svg { fill: currentColor; }
+    }
+
+    @include scheme.dark {
+        background-color: var(--eui-chips-chip-background, var(--eui-selection-surface, var(--color-secondary-400)));
+        color: var(--eui-chips-chip-text, var(--eui-selection-text, var(--color-neutral-50)));
+    }
+}
+
+.eui-chips-selected-menu {
+    display: flex;
+    padding: var(--space-lg) var(--space-xl);
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    gap: .5rem;
+
+    .chip-container {
+        min-width: 0;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .chip {
+        max-width: 100%;
+        height: auto;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .chip > span { min-width: 0; }
+}
+
+// Match the enclosing Input's icon-rule specificity deliberately; delete icons
+// are pill-sized artwork, not full field actions.
+:where(eui-chips) .chips .input-wrapper .input .chips-box .chip-container {
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: min(9ch, 100%);
+    height: auto;
+}
+
+:where(eui-chips) .chips .input-wrapper .input .chips-box .chip {
+    block-size: calc(max(1.4em, var(--space-xl)) + 2 * var(--space-sm));
+    min-width: 0;
+    max-width: 100%;
+}
+
+:where(eui-chips) .chips .input-wrapper .input .chips-box .chip > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+// One fixed artwork box for preview and portaled menu, with no extra inset.
+.eui-chips-selected-menu .chip > eui-icon,
+:where(eui-chips) .chips .input-wrapper .input .chips-box .chip > eui-icon {
+    flex: 0 0 var(--space-2xl);
+    width: var(--space-2xl);
+    height: var(--space-2xl);
+    padding: 0;
+    box-sizing: border-box;
+    color: inherit;
+}
+eui-chips .chips[data-eui-disabled="true"] .counter,
+eui-chips .chips[data-eui-disabled="true"] .menu-opener { cursor: not-allowed; }
+eui-chips .chips[data-eui-readonly="true"] .menu-opener { cursor: default; }
+
+// Live results are announced without adding visible layout or tab stops.
+:where(eui-chips) .selection-status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+:where(eui-chips) .counter:focus-visible,
+.eui-chips-selected-menu eui-icon[role="button"]:focus-visible,
+.eui-chips-selected-menu:focus-visible {
+    outline: none;
+    background-color: var(--eui-popup-hover-background, var(--color-secondary-300));
+    color: var(--eui-popup-hover-text, var(--color-neutral-800));
+}
+
+// A nonediting selection preview uses the space left by the editor and actions.
+// Once typing starts, the preview is removed and the normal input can grow.
+:where(eui-chips) .chips .input-wrapper .input:has(.chips-cover) > input {
+    flex: 0 1 calc(4ch + 2 * var(--space-sm));
+    padding-inline: var(--space-sm);
+}
+:where(eui-chips) .chips .input-wrapper .input > .icon-end {
+    flex: 0 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(eui-chips) .rotate { animation: none; }
+}
+
+@container eui-chips-preview (inline-size < 2.5em) {
+    :where(eui-chips) .chips-box .chip-container { display: none; }
+}
+
+.eui-chips-suggestions li.keyboard-active { outline: none; text-decoration: underline dotted; text-underline-offset: .15em; }
+.eui-chips-suggestions li[aria-selected="true"].keyboard-active { text-decoration-style: double; }
+@media (forced-colors: active) {
+    .eui-chips-suggestions li.keyboard-active { outline: 2px solid Highlight; outline-offset: -2px; }
+    .eui-chips-suggestions li[aria-selected="true"] { text-decoration: underline; }
+}
+
+.eui-chips-suggestions li.selected-item { text-decoration: underline; text-underline-offset: .15em; }
+
+@media (forced-colors: active) {
+    :where(eui-chips) .counter:focus-visible,
+    .eui-chips-selected-menu eui-icon[role="button"]:focus-visible,
+    .eui-chips-selected-menu:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+}

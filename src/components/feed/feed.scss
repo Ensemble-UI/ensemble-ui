@@ -1,0 +1,162 @@
+@use "../../../packages/core/theme/color-scheme" as scheme;
+
+:where(eui-feed) > .fd {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+
+    &>* {
+        display: flex;
+        gap: var(--space-lg);
+        align-items: center;
+
+        &>.dot {
+            height: 10px;
+            aspect-ratio: 1 / 1;
+            border-radius: var(--radius-full);
+            background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-200)));
+
+            @include scheme.dark {
+                background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-600)));
+            }
+        }
+
+        &>.description {
+            color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-400)));
+
+            @include scheme.dark {
+                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
+            }
+        }
+    }
+
+    .fd--events {
+        .icon {
+            height: 25px;
+            aspect-ratio: 1/1;
+            background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-200)));
+            border-radius: var(--radius-full);
+            padding: var(--space-sm);
+            box-sizing: border-box;
+
+            @include scheme.dark {
+                background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-600)));
+            }
+        }
+    }
+
+    &:has(.fd--comment),
+    &:has(.fd--career) {
+        gap: var(--space-3xl);
+    }
+
+    .fd--comment {
+        display: grid;
+        grid-template-columns: fit-content(0px) 1fr;
+        align-items: flex-start;
+
+        .avatar {
+            width: 50px;
+            aspect-ratio: 1 / 1;
+            background-size: cover;
+            background-position: center;
+            border-radius: var(--radius-full);
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            width: fit-content;
+
+            .Title-bar {
+                display: flex;
+                gap: var(--space-lg);
+            }
+
+            .date,
+            .Title-bar .pre {
+                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-400)));
+
+                @include scheme.dark {
+                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
+                }
+            }
+
+            .date {
+                font-size: var(--font-caption-fontSize);
+                font-weight: var(--font-caption-fontWeight);
+            }
+
+            .description {
+                padding-top: var(--space-md);
+            }
+        }
+    }
+
+    .fd--career {
+        display: grid;
+        justify-items: center;
+        grid-template-columns: fit-content(0px) 1fr;
+
+        .avatar {
+            width: 60px;
+            aspect-ratio: 1 / 1;
+            background-size: cover;
+            background-position: center;
+            border-radius: var(--radius-full);
+        }
+
+        .main-data {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            width: 100%;
+
+            .time-pins,
+            .time-length {
+                font-size: var(--font-caption-fontSize);
+                font-weight: var(--font-caption-fontWeight);
+                color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-400)));
+
+                @include scheme.dark {
+                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
+                }
+            }
+
+            .time-pins {
+                display: flex;
+                gap: var(--space-lg);
+            }
+        }
+
+        .career-row {
+            display: contents;
+
+            .dot {
+                width: 25px;
+                aspect-ratio: 1 / 1;
+                border-radius: var(--radius-full);
+                background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-200)));
+
+                @include scheme.dark {
+                    background: var(--eui-feed-marker-background, var(--eui-surface-muted, var(--color-neutral-600)));
+                }
+            }
+
+            .data-row {
+                display: flex;
+                gap: var(--space-md);
+                width: 100%;
+
+                .for {
+                    color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-400)));
+
+                    @include scheme.dark {
+                        color: var(--eui-feed-description-text, var(--eui-text-muted, var(--color-neutral-300)));
+                    }
+                }
+            }
+        }
+    }
+}
